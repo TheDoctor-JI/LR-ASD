@@ -170,6 +170,23 @@ class RealtimeCausalASD:
         del self.persons[person_id]
         self.logger.info(f"Deleted person id={person_id}")
 
+    def reset_all_state(self) -> None:
+        """
+        Reset all internal state: clear audio buffer and delete all persons.
+        
+        This is useful for session resets without reinitializing the model.
+        The model weights and CUDA context remain intact.
+        """
+        # Clear the shared audio buffer
+        self.audio_buffer.clear()
+        
+        # Delete all persons (their visual buffers)
+        person_ids = list(self.persons.keys())
+        for person_id in person_ids:
+            del self.persons[person_id]
+        
+        self.logger.info(f"Reset all state: cleared audio buffer and deleted {len(person_ids)} persons")
+
     # ------------- Streaming inputs -------------
     '''
     In the current implementation, the alignment between audio and visual data assumes external source driving the streaming at a fixed rate of 25Hz.
