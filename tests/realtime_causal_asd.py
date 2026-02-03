@@ -20,6 +20,7 @@ CUDA_DEVICE = os.environ.get("ASD_CUDA_DEVICE", "cuda:1")  # unified device hand
 TIME_WINDOW_SEC = 5.0  # sliding window length (seconds)
 USE_DUR_AVG = False      # True: multi-duration averaging; False: single pass on full window
 DEBUG_TIME = False
+ASD_THRESHOLD = 1.0
 # =========================================
 
 
@@ -372,7 +373,7 @@ class RealtimeCausalASD:
                                 vals = [float(val)]
                             scores.extend(vals)
 
-                        if len(scores) > 0:
+                        if len(scores) > ASD_THRESHOLD:
                             allScore.append(np.array(scores, dtype=np.float32))
 
                 if len(allScore) == 0:
